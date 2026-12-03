@@ -1,0 +1,197 @@
+=== Test 1: Order Tracking ===
+
+⚠️ Recommendation: The Starter Toolkit CLI is no longer supported.
+   Please use the AgentCore CLI (@aws/agentcore) to create, develop, and deploy agents on Amazon Bedrock 
+AgentCore.
+   New Bedrock AgentCore features are only accessible in the AgentCore CLI.
+
+   To uninstall this starter toolkit, run: pip uninstall bedrock-agentcore-starter-toolkit
+   To install the AgentCore CLI: npm install -g @aws/agentcore
+   To import existing agents, run: agentcore import
+   Set AGENTCORE_SUPPRESS_RECOMMENDATION=1 to silence this warning.
+
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: unknown                                                                                              │
+│ Request ID: 0779a60c-6299-4c71-ac56-0fca8ccacae4                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Invocation failed: An error occurred (ValidationException) when calling the InvokeAgentRuntime operation: The 
+requested agentic resource endpoint arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof 
+is not in an invocable state. Current status: CREATE_FAILED
+=== Test 1: Order Tracking ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: 20457ff1-4254-4792-8151-e491514aebde                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+I've tracked your order **ORD-001** for customer **CUST-123**. Here are the details:
+
+**Order Status:** SHIPPED  
+**Items:**  
+- Wireless Headphones Pro (1 x $89.99)  
+
+**Total:** $89.99  
+**Carrier:** UPS  
+**Tracking Number:** TRK987654321  
+**Estimated Delivery:** December 5, 2026  
+
+Your order is currently in transit and expected to be delivered by December 5th. Would you like any additional 
+information about this order?
+=== Test 2: Refund ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: 5fd10f98-61de-4651-8eea-fab6adf15631                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+Your return for the Kindle Paperwhite (Order ORD-002) has been successfully processed! 
+
+**Refund Summary:**
+- **Refund ID:** REF-XW7ZHVD3
+- **Status:** APPROVED
+- **Amount:** $139.99
+- **Credit Timeline:** Will appear in your account within 3-5 business days
+
+A prepaid return shipping label has been generated automatically. You can print it from your account page or 
+request it to be emailed to you if needed.
+
+Your order ORD-001 for Wireless Headphones Pro is currently shipped and expected to be delivered on December 5, 
+2026, as previously noted.
+=== Test 3: RAG ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: a84bc1c6-91a0-4692-9198-de57a435e9fd                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+## Platinum Loyalty Tier Benefits
+
+Based on the information from the knowledge base, the Platinum loyalty tier offers the following exclusive 
+benefits:
+
+**Platinum Tier Benefits:**
+- **Free same-day shipping** - Get your orders delivered the same day (where available)
+- **15% discount** - Applied automatically at checkout on eligible items
+- **Priority customer support** - Get faster assistance from our dedicated support team
+
+**Additional Loyalty Program Features Available to All Tiers:**
+- **Earning Points:** 
+  - Standard items: 1 point per $1 spent
+  - Amazon devices: 2 points per $1 spent  
+  - Amazon Fresh: 5 points per $1 spent
+- **Redeeming Points:** 100 points equals $1 discount (minimum 500 points required)
+- **Points Validity:** Points are valid for 2 years from the date earned
+
+The Platinum tier requires **5,000 or more loyalty points** to achieve. As a Platinum member, you'll enjoy these 
+premium benefits while shopping!
+=== Test 4: Memory Session A ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: 05d456a3-d1a1-4a6a-b0dc-ac2780766c1a                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+Hello Jane! I can help you with order details, returns, or anything else. What would you like to check today?
+=== Test 4: Memory Session B ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: b9c072f5-81d5-42c1-bfeb-c1da76956a6f                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+Yes, I remember your name is Jane and you prefer concise responses. How can I help you today?
+=== Test 5: Loyalty ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: 94b71f30-f1e5-4e49-bb8e-b81568535d80                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+As a Gold member with 4,250 points, your discount on the $150 standard order is calculated as follows:
+
+- **Points redeemed:** 4,000 points
+- **Points discount:** $40.00
+- **Gold tier discount (10%):** $15.00
+- **Total savings:** $55.00
+- **Final total:** $95.00
+
+Your order will now cost **$95.00** after discounts. You'll earn **99 points** from this purchase, leaving you 
+with **250 points** remaining.
+=== Test 6: Browser ===
+╭─────────────────────────────────────────────────── csagent ───────────────────────────────────────────────────╮
+│ Session: 54394e2a-8217-49f0-a740-486f6b8553d5                                                                 │
+│ Request ID: 8a939a1c-eff3-45f3-8d6b-a153c2baa41f                                                              │
+│ ARN: arn:aws:bedrock-agentcore:us-east-1:000990444803:runtime/csagent-0QJOaF5kof                              │
+│ Logs: aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --follow                                                                           │
+│       aws logs tail /aws/bedrock-agentcore/runtimes/csagent-0QJOaF5kof-DEFAULT --log-stream-name-prefix       │
+│ "2026/12/03/[runtime-logs" --since 1h                                                                         │
+│ GenAI Dashboard:                                                                                              │
+│ https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Response:
+I apologize for the technical difficulties with the browser tool. Let me try a different approach to get the page
+title for you.
+
+Unfortunately, I'm experiencing connection issues with the browser automation tool that's preventing me from 
+accessing https://www.udacity.com and retrieving the page title as requested.
+
+The error indicates a connection problem with the driver that's needed to control the browser. This appears to be
+a technical limitation of the current environment rather than an issue with your request.
+
+For now, I can tell you that Udacity is an online learning platform that offers courses in technology, business, 
+and creative fields, but I cannot provide the current page title due to these technical constraints.
+
+Would you like me to help you with anything else regarding your order ORD-001 for Wireless Headphones Pro, or 
+would you prefer to try accessing the Udacity website directly in your own browser?
